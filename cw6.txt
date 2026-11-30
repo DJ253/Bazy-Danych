@@ -1,0 +1,35 @@
+select avg(pensja) from employee;
+
+select avg(pensja),JOB_POSITION_ID from employee group by JOB_POSITION_ID;
+
+select avg(year(current_date())-year(birth_date)),DEPARTMENT_ID from employee group by DEPARTMENT_ID;
+
+
+
+select sum(pensja),DEPARTMENT_ID from employee group by DEPARTMENT_ID;
+
+select avg(pensja),JOB_POSITION_ID from employee group by JOB_POSITION_ID having count(JOB_POSITION_ID)>=3 and avg(pensja)>3000;
+
+select count(pensja),DEPARTMENT_ID from employee group by DEPARTMENT_ID having count(BIRTH_DATE) > 4;
+
+
+
+CREATE TABLE DEPARTMENT AS SELECT * FROM company_2025.DEPARTMENT;
+
+CREATE TABLE JOB_POSITION  AS SELECT * FROM company_2025.JOB_POSITION;
+
+select DEPARTMENT_NAME,count(EMPLOYEE_NAME) from employee e join DEPARTMENT d on e.DEPARTMENT_ID = d.DEPARTMENT_ID group by DEPARTMENT_NAME;
+
+select DEPARTMENT_NAME,concat(first_name," ",last_name) from employee e join DEPARTMENT d on e.DEPARTMENT_ID = d.DEPARTMENT_ID order by d.DEPARTMENT_NAME;
+
+
+select LAST_NAME,j.POSITION_NAME from employee natural join JOB_POSITION j where year(birth_date) between 1989 and 2000;
+
+select concat(first_name," ",last_name) from employee natural join JOB_POSITION j where j.POSITION_NAME like "Magazynier" order by BIRTH_DATE desc limit 5;
+
+select concat(c1.short_name,"-",c2.short_name) from client c1 join client c2 on c1.CLIENT_ID = c2.CLIENT_ID+5;
+
+select avg(pensja) from employee natural join DEPARTMENT d where d.DEPARTMENT_NAME not like "IT" and d.DEPARTMENT_NAME not like "HR" group by JOB_POSITION_ID having count(EMPLOYEE_NAME)>3;
+
+select concat(first_name," ",last_name),d.DEPARTMENT_NAME from employee natural join DEPARTMENT d where BIRTH_DATE=(select max(birth_date) from employee) or BIRTH_DATE = (select min(BIRTH_DATE) from employee);
+
