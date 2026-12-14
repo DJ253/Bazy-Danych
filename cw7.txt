@@ -1,0 +1,8 @@
+select * from company_2025.CLIENT c natural left join company_2025.ORDER o having ORDER_NUMBER is null;
+
+select * from INVENTORY natural right join UNIT_OF_MEASUREMENT having AMOUNT is null;
+
+select p.PRODUCT_NAME,avg(op.SELL_PRICE-p.PURCHASE_PRICE) as roznica from PRODUCT p natural right join ORDER_POSITION op group by PRODUCT_NAME order by roznica desc;
+
+select d.DEPARTMENT_NAME, sum(o.SELL_PRICE) from DEPARTMENT d natural join EMPLOYEE natural join company_2025.ORDER natural join ORDER_POSITION o group by d.DEPARTMENT_NAME; ## zad 2,2 (chyba zle)
+

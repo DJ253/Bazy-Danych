@@ -1,0 +1,8 @@
+select full_name,ca.STREET, length(ca.STREET), substring(ca.STREET,4,5) from CLIENT natural join CLIENT_ADDRESS ca;
+
+select short_name,ca.ADDRESS_TYPE from CLIENT natural left join CLIENT_ADDRESS ca;
+
+select product_name,c.CATEGORY_NAME,left(product_name,3) from PRODUCT natural join CATEGORY c;
+
+select distinct PRODUCT_NAME,DESCRIPTION from PRODUCT natural right join ORDER_POSITION op;
+
